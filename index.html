@@ -99,12 +99,10 @@ body {
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="robots" content="noindex">
 <style>
-#rand { position: fixed; visibility: hidden; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
+#rand { position: fixed; visibility: hidden; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 html, body { position: fixed; inset: 0; overflow: hidden; background: #1d2b24; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-#quer { display: none; position: fixed; inset: 0; z-index: 10; background: #1d2b24; color: #fff; font: 22px sans-serif; align-items: center; justify-content: center; text-align: center; padding: 30px; }
-@media (orientation: portrait) and (pointer: coarse) { #quer { display: flex; } }
 </style>
-<script>addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.id = 'quer'; d.textContent = 'Bitte dreh das Gerät ins Querformat.'; document.body.append(d); const r = document.createElement('div'); r.id = 'rand'; document.body.append(r); window.randFrei = () => { const s = getComputedStyle(r); return parseFloat(s.paddingLeft) + ' ' + parseFloat(s.paddingRight) + ' ' + innerWidth; }; });</script>
+<script>addEventListener('DOMContentLoaded', () => { const r = document.createElement('div'); r.id = 'rand'; document.body.append(r); window.randFrei = () => { const s = getComputedStyle(r); return parseFloat(s.paddingLeft) + ' ' + parseFloat(s.paddingRight) + ' ' + innerWidth + ' ' + parseFloat(s.paddingTop) + ' ' + parseFloat(s.paddingBottom); }; });</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -123,7 +121,7 @@ html, body { position: fixed; inset: 0; overflow: hidden; background: #1d2b24; -
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18074204,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18077788,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
